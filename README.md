@@ -1,7 +1,7 @@
 # Content & Abstract
 此仓库用于堆放作业
 
-### 作业1 在奇怪地方雕了花的日历 [09-28 Calendar](https://gitee.com/Lynlane/25-python-homework/tree/master/09-28%20Calendar)
+### 作业1 在奇怪地方雕了花的日历 [10-01 Calendar](https://gitee.com/Lynlane/25-python-homework/tree/master/10-01%20Calendar)
 
  **主要功能** ：GUI界面，日历，节假日，天气获取，闰年计算，待办事项
 
@@ -11,7 +11,7 @@
 - 用能满足要求的最简神经网络实现100%准确率的 `(x1 AND NOT x2) OR x3` 逻辑模型用于闰年判断，并提供优雅的 **理论分析** 和训练代码。具体来说，是用 SGD 快速求解出了等效于该逻辑表达式的极简参数模型之一，`x1 - x2 + 2*x3 >= 1`。理论分析见该作业的README。
 - 试了下PYQT，python确实方便
 
-![运行截图](09-28%20Calendar/res/%E8%BF%90%E8%A1%8C%E6%88%AA%E5%9B%BE%20%E4%B8%BB%E7%95%8C%E9%9D%A2.png)
+![运行截图](10-01%20Calendar/res/%E8%BF%90%E8%A1%8C%E6%88%AA%E5%9B%BE%20%E4%B8%BB%E7%95%8C%E9%9D%A2.png)
 
 
 
