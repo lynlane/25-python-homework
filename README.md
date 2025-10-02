@@ -27,8 +27,7 @@
 - 用随机梯度下降获得理论上能满足要求的最低精度神经网络`x1 - x2 + 2*x3 >= 1`，完美拟合 `(x1 AND NOT x2) OR x3`逻辑用于闰年判断。理论分析见该作业的 [README.md](10-01%20Calendar/README.md#61-训练目标与网络结构) 。训练代码见 [train.py](10-01%20Calendar/train.py) 。
 - 试了下PYQT，python确实方便
 
-![运行截图](10-01%20Calendar/res/%E8%BF%90%E8%A1%8C%E6%88%AA%E5%9B%BE%20%E4%B8%BB%E7%95%8C%E9%9D%A2.png)
-
+![运行截图_主界面.png](10-01%20Calendar/res/%E8%BF%90%E8%A1%8C%E6%88%AA%E5%9B%BE_%E4%B8%BB%E7%95%8C%E9%9D%A2.png)
 
 
 （暂无更多作业）
