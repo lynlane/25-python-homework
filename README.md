@@ -30,4 +30,18 @@
 ![运行截图_主界面.png](10-01%20Calendar/res/%E8%BF%90%E8%A1%8C%E6%88%AA%E5%9B%BE_%E4%B8%BB%E7%95%8C%E9%9D%A2.png)
 
 
+### 作业3 天文日历 [10-29 AstroCalendar](https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar)
+
+**主要功能**：在作业2的基础上集成了天文星象图。
+
+**主要技术**：工厂模式的窗口布局管理。
+
+有趣之处：
+
+- 论时间怎么能缺了天文星象呢？ 于是 2023 年写的星盘代码有了用武之地。
+- 现在可以通过 “布局” 修改各种界面组件是否显示。
+
+![img.png](10-29 AstroCallender/res/主界面.png)
+
+
 （暂无更多作业）

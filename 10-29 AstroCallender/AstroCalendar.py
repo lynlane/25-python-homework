@@ -1886,8 +1886,8 @@ class MainWindow(QMainWindow):
                     date2_str = f"{date2[0]}年{date2[1]}月{date2[2]}日"
                     
                     # 构建友好的结果信息
-                    result_text = f"标记1 (星盘1): {date1_str}\n"
-                    result_text += f"标记2 (星盘2): {date2_str}\n"
+                    result_text = f"标记1: {date1_str}\n"
+                    result_text += f"标记2: {date2_str}\n"
                     result_text += f"相差天数: {abs(days_diff)}天\n"
                     
                     if days_diff > 0:
