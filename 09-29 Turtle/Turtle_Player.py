@@ -446,7 +446,7 @@ def main():
     enable_audio = 1  # 开启声音
     enable_sync = 1  # 音画同步
     contour_threshold = 50  # 二值化阈值
-    contour_max_points = 99  # 若轮廓点数超过此阈值，进行概括
+    contour_max_points = 45  # 若轮廓点数超过此阈值，进行概括
     contour_min_area = 3  # 仅考虑大于此值的面积
     screen_scale = 0.4  # 画面缩放比例
 

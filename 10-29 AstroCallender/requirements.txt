@@ -1,0 +1,17 @@
+# 天文计算相关库
+astropy>=5.3.0      # 天文计算核心库
+numpy>=1.24.0       # 数值计算库
+pyswisseph>=2.10.3.2 # 瑞士星历表库，用于计算宫位
+jplephem>=2.20      # JPL星历表，astropy的依赖
+
+# GUI界面库
+PyQt5>=5.15.0       # 图形用户界面库
+
+# 网络请求库
+requests>=2.31.0    # HTTP请求库，用于API调用
+
+# HTML解析库
+beautifulsoup4>=4.12.0 # HTML解析库，用于网页数据提取
+
+# 农历转换库
+lunar-python
