@@ -4,6 +4,8 @@
 
 AstroCalendar是一个结合了天文计算和日历及笔记功能的Python桌面应用，基于PyQt5构建。该应用提供了日历功能、天体位置计算、星盘绘制、笔记管理等功能，支持单星盘和行运盘（transit chart）的展示。
 
+本项目的 gitee 地址：https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar
+
 ## 项目结构
 
 ```
