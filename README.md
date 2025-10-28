@@ -41,7 +41,7 @@
 - 论时间怎么能缺了天文星象呢？ 于是 2023 年写的星盘代码有了用武之地。
 - 现在可以通过 “布局” 修改各种界面组件是否显示。
 
-![img.png](10-29 AstroCallender/res/主界面.png)
+![img.png](10-29 AstroCalendar/res/主界面.png)
 
 
 （暂无更多作业）
