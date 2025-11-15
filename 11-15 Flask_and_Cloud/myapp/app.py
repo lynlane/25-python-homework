@@ -46,9 +46,12 @@ def login():
         user = request.form["username"]
         pwd = request.form["password"]
         cap = request.form["captcha"]
+        error = None
 
         if cap.lower() != session.get("captcha", "").lower():
-            return "验证码错误"
+            error = "captcha_error"
+            generate_captcha()  # 重新生成验证码
+            return render_template("login.html", error=error, username=user)
 
         conn = sqlite3.connect(DB_PATH)
         c = conn.cursor()
@@ -59,7 +62,8 @@ def login():
         if data:
             return render_template("success_login.html")
         else:
-            return "用户名或密码错误"
+            error = "auth_error"
+            return render_template("login.html", error=error, username=user)
 
     generate_captcha()
     return render_template("login.html")
@@ -72,9 +76,12 @@ def register():
         email = request.form["email"]
         phone = request.form["phone"]
         cap = request.form["captcha"]
+        error = None
 
         if cap.lower() != session.get("captcha", "").lower():
-            return "验证码错误"
+            error = "captcha_error"
+            generate_captcha()  # 重新生成验证码
+            return render_template("register.html", error=error, username=user, email=email, phone=phone)
 
         conn = sqlite3.connect(DB_PATH)
         c = conn.cursor()
@@ -83,7 +90,8 @@ def register():
                       (user, pwd, email, phone))
             conn.commit()
         except:
-            return "用户名已存在"
+            error = "user_exists_error"
+            return render_template("register.html", error=error, username=user, email=email, phone=phone)
         finally:
             conn.close()
 
