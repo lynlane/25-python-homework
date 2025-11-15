@@ -2,17 +2,39 @@
 
 ### 项目简介
 1. 基于Flask框架实现登录和注册模块；具备验证码、注册信息的数据库等基本功能。
-2. 已部署到云主机（pythonanywhere）上，开平台的会员可作为生产环境下的Web应用部署，并公网可访问。
+2. 
+3. 已部署到云主机（pythonanywhere）上，开平台的会员可作为生产环境下的Web应用部署，并公网可访问。
 3. 借助git实现专业的代码版本控制。
 
 
 - 在线体验：https://lynlane.pythonanywhere.com/
 - 项目地址：https://gitee.com/Lynlane/25-python-homework/11-15%20Flask_and_Cloud
 
+### 项目截图
+
+注册
+
+![注册.png](res/%E6%B3%A8%E5%86%8C.png)
+
+注册成功
+
+![注册成功.png](res/%E6%B3%A8%E5%86%8C%E6%88%90%E5%8A%9F.png)
+
+登录
+
+![登录.png](res/%E7%99%BB%E5%BD%95.png)
+
+登录成功
+
+![登录成功.png](res/%E7%99%BB%E5%BD%95%E6%88%90%E5%8A%9F.png)
+
+角落里有直达项目地址的超链接
+
+![项目地址超链接.png](res/%E9%A1%B9%E7%9B%AE%E5%9C%B0%E5%9D%80%E8%B6%85%E9%93%BE%E6%8E%A5.png)
 
 ### 项目实现
 
-#### 项目架构
+#### 架构
 
 **整体架构：** 项目采用经典的Flask MVC架构，实现了完整的用户认证流程。
 
