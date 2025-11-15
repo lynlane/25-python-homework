@@ -53,7 +53,7 @@
 描述：
 
 - 思考了下，没有上个人域名。
-- 2026年2月12日前可以在 https://lynlane.pythonanywhere.com/ 在线体验。
+- 2026年2月15日前可以在 https://lynlane.pythonanywhere.com/ 在线体验。
 
 ![登录成功.png](11-15%20Flask_and_Cloud/res/%E7%99%BB%E5%BD%95%E6%88%90%E5%8A%9F.png)
 

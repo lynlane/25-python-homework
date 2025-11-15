@@ -2,12 +2,11 @@
 
 ### 项目简介
 1. 基于Flask框架实现登录和注册模块；具备验证码、注册信息的数据库等基本功能。
-2. 
-3. 已部署到云主机（pythonanywhere）上，开平台的会员可作为生产环境下的Web应用部署，并公网可访问。
+2.已部署到云主机（pythonanywhere）上，开平台的会员可作为生产环境下的Web应用部署，并公网可访问。
 3. 借助git实现专业的代码版本控制。
 
 
-- 在线体验：https://lynlane.pythonanywhere.com/
+- 在线体验：https://lynlane.pythonanywhere.com/ （2026年2月15日前可用）
 - 项目地址：https://gitee.com/Lynlane/25-python-homework/11-15%20Flask_and_Cloud
 
 ### 项目截图
@@ -140,3 +139,6 @@ rm -rf "11-15 Flask_and_Cloud/"
 ls
 ```
 
+### 参考文档
+- Flask-user，现学的Flask框架：https://flask-user.readthedocs.io/en/latest/
+- 如何将你的代码导入和导出 PythonAnywhere https://help.pythonanywhere.com/pages/UploadingAndDownloadingFiles
