@@ -215,7 +215,7 @@ python AstroCalendar.py
 
 ## 许可证
 
-[在此添加项目许可证信息]
+MIT 许可。
 
 ## 贡献指南
 
@@ -226,7 +226,3 @@ python AstroCalendar.py
 3. 提交您的更改
 4. 推送到分支
 5. 提交Pull Request
-
-## 联系方式
-
-[在此添加开发者联系方式]
