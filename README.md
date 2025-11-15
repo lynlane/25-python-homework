@@ -27,8 +27,6 @@
 - 雕花在于，用随机梯度下降获得理论上能满足要求的最低精度神经网络`x1 - x2 + 2*x3 >= 1`，完美拟合 `(x1 AND NOT x2) OR x3`逻辑用于闰年判断。理论分析见该作业的 [README.md](10-01%20Calendar/README.md#61-训练目标与网络结构) 。训练代码见 [train.py](10-01%20Calendar/train.py) 。
 - 上手了PYQT，虽然还是更熟悉C#的WPF
 
-![运行截图_主界面.png](10-01%20Calendar/res/%E8%BF%90%E8%A1%8C%E6%88%AA%E5%9B%BE_%E4%B8%BB%E7%95%8C%E9%9D%A2.png)
-
 
 ### 作业3 天文日历 [10-29 AstroCalendar](https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar)
 
@@ -39,6 +37,7 @@
 描述：
 
 - 论时间怎么能缺了天文星象呢？ 于是 2023 年写的星盘计算代码有了用武之地。那时刚开始尝试C++以外的语言。
+- 节假日与农历日期混合的显示模式参考了Windows11的日历。
 - 可以通过 “布局” 修改各种界面组件是否显示，这里用了工厂模式。于是之前看的设计模式也用上了。
 
 ![img.png](10-29%20AstroCalendar/res/主界面.png)
@@ -54,6 +53,7 @@
 描述：
 
 - 思考了下，没有上个人域名。
+- 2026年2月12日前可以在 https://lynlane.pythonanywhere.com/ 在线体验。
 
 ![登录成功.png](11-15%20Flask_and_Cloud/res/%E7%99%BB%E5%BD%95%E6%88%90%E5%8A%9F.png)
 
