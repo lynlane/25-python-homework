@@ -45,15 +45,20 @@
 
 
 
-### 作业4 云服务器部署app [11-15 Flask_and_Cloud](https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar)
+### 作业4 简单的 Web 应用 [11-15 Flask_and_Cloud](https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar)
 
 **主要功能**：在pythonanywhere上部署flask框架的账号登入登出与简单数据库
 
 **主要技术**：新技术速通，云服务器部署，flask，网页版本管理，数据库
 
-有趣之处：
+描述：
 
-- 没试过云服务器，但一小时速通，毕竟有搭代理和建博客的经历。
-- 结论：云服务器很方便。
+- 思考了下，没有上个人域名。
+
+![登录成功.png](11-15%20Flask_and_Cloud/res/%E7%99%BB%E5%BD%95%E6%88%90%E5%8A%9F.png)
+
+
+
+
 
 （暂无更多作业）
