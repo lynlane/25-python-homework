@@ -1,0 +1,59 @@
+import router from './router'
+import NProgress from 'nprogress' // Progress 进度条
+import 'nprogress/nprogress.css' // Progress 进度条样式
+import { getToken } from '@/utils/auth' // 从cookie中获取token
+
+// 添加调试信息
+console.log('正在加载路由守卫')
+
+const whiteList = ['/login', '/register', '/index'] // 不重定向白名单
+
+router.beforeEach((to, from, next) => {
+  // 添加调试信息
+  console.log('路由守卫触发，当前路径：', to.path)
+  console.log('来源路径：', from.path)
+  
+  NProgress.start()
+  
+  // 获取token
+  const hasToken = getToken()
+  // 添加调试信息
+  console.log('是否有token：', !!hasToken)
+  
+  if (hasToken) {
+    // 添加调试信息
+    console.log('已登录，继续访问')
+    
+    if (to.path === '/login') {
+      // 添加调试信息
+      console.log('已登录，访问登录页，重定向到首页')
+      next({ path: '/index' })
+      NProgress.done()
+    } else {
+      // 添加调试信息
+      console.log('已登录，访问其他页面，放行')
+      next()
+    }
+  } else {
+    // 添加调试信息
+    console.log('未登录，检查是否在白名单中')
+    
+    if (whiteList.indexOf(to.path) !== -1) {
+      // 添加调试信息
+      console.log('未登录，访问白名单页面，放行')
+      next()
+    } else {
+      // 添加调试信息
+      console.log('未登录，访问非白名单页面，重定向到未登录提示页面')
+      next('/unauthorized')
+      NProgress.done()
+    }
+  }
+})
+
+router.afterEach(() => {
+  // 添加调试信息
+  console.log('路由守卫执行完毕')
+  
+  NProgress.done() // 结束Progress
+})

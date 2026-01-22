@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FARM@TUST 环境感知系统</title>
+    <!-- 引入 Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入 ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        body {
+            background-color: #0b0f19; /* 深色背景 */
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #1e2736;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #0b0f19 0%, #162447 50%, #0b0f19 100%);
+        }
+        .header h1 {
+            color: #00ffcc;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+            font-weight: bold;
+        }
+        .stat-card {
+            background-color: #151a25;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #2c3e50;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffcc;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        .stat-label {
+            color: #8b9bb4;
+            font-size: 0.9rem;
+        }
+        .chart-container {
+            background-color: #151a25;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 20px;
+            height: 350px;
+            border: 1px solid #2c3e50;
+        }
+        /* 扩展功能按钮区 */
+        .control-panel {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        .btn-custom {
+            background-color: #1e2736;
+            color: #00ffcc;
+            border: 1px solid #00ffcc;
+        }
+        .btn-custom:hover {
+            background-color: #00ffcc;
+            color: #0b0f19;
+        }
+        .badge-max { color: #ff6b6b; }
+        .badge-min { color: #4ecdc4; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <!-- 标题 -->
+    <div class="header">
+        <h1>FARM@TUST 空气与土壤温湿度感知系统</h1>
+        <p>24小时实时监控大屏 | 状态: <span id="sys-status" style="color:#00ffcc">运行中</span></p>
+    </div>
+
+    <!-- 扩展功能栏 -->
+    <div class="row">
+        <div class="col-12 control-panel">
+            <button class="btn btn-custom btn-sm" onclick="exportData()">导出CSV数据</button>
+            <button class="btn btn-custom btn-sm" onclick="togglePrediction()">查看未来预测</button>
+        </div>
+    </div>
+
+    <!-- 统计数据显示区 -->
+    <div class="row text-center" id="stats-container">
+        <!-- JS将自动填充这里 -->
+    </div>
+
+    <!-- 图表展示区 -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="chart-container" id="chart-air-temp"></div>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-container" id="chart-air-hum"></div>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-container" id="chart-soil-temp"></div>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-container" id="chart-soil-hum"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 初始化图表实例
+    const chartAirTemp = echarts.init(document.getElementById('chart-air-temp'), 'dark');
+    const chartAirHum = echarts.init(document.getElementById('chart-air-hum'), 'dark');
+    const chartSoilTemp = echarts.init(document.getElementById('chart-soil-temp'), 'dark');
+    const chartSoilHum = echarts.init(document.getElementById('chart-soil-hum'), 'dark');
+
+    // 通用图表配置生成器
+    function getOption(title, color, unit, times, values, markLines=[]) {
+        return {
+            backgroundColor: 'transparent',
+            title: { text: title, left: 'center' },
+            tooltip: { trigger: 'axis' },
+            grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+            xAxis: { 
+                type: 'category', 
+                data: times,
+                axisLabel: { formatter: function(value) { return value.substring(11, 16); } } // 只显示时间
+            },
+            yAxis: { type: 'value', name: unit, splitLine: { lineStyle: { color: '#333' } } },
+            series: [{
+                name: title,
+                type: 'line',
+                smooth: true,
+                data: values,
+                itemStyle: { color: color },
+                areaStyle: {
+                    color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                        { offset: 0, color: color },
+                        { offset: 1, color: 'rgba(0,0,0,0)' }
+                    ])
+                },
+                markPoint: {
+                    data: [ { type: 'max', name: 'Max' }, { type: 'min', name: 'Min' } ]
+                }
+            }]
+        };
+    }
+
+    // 获取统计数据并渲染DOM
+    async function updateStats() {
+        try {
+            const response = await fetch('/api/stats');
+            const stats = await response.json();
+            
+            const labels = {
+                'air_temp': ['空气温度', '℃'], 
+                'air_humidity': ['空气湿度', '%'], 
+                'soil_temp': ['土壤温度', '℃'], 
+                'soil_humidity': ['土壤湿度', '%']
+            };
+
+            let html = '';
+            for (const [key, val] of Object.entries(stats)) {
+                html += `
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-label">${labels[key][0]}</div>
+                        <div class="stat-value">${val.current} ${labels[key][1]}</div>
+                        <div class="mt-2" style="font-size:0.8rem">
+                            <span class="badge-max">↑ ${val.max}</span>
+                            <span class="badge-min ms-2">↓ ${val.min}</span>
+                            <span class="text-muted ms-2">Avg: ${val.avg}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }
+            document.getElementById('stats-container').innerHTML = html;
+        } catch (e) {
+            console.error("Stats Fetch Error", e);
+        }
+    }
+
+    // 获取时序数据并渲染图表
+    async function updateCharts() {
+        try {
+            const response = await fetch('/api/data');
+            const data = await response.json();
+
+            if(data.error) return;
+
+            // 渲染四个图表
+            chartAirTemp.setOption(getOption('空气温度趋势', '#FF6B6B', '℃', data.timestamp, data.air_temp));
+            chartAirHum.setOption(getOption('空气湿度趋势', '#4ECDC4', '%', data.timestamp, data.air_humidity));
+            chartSoilTemp.setOption(getOption('土壤温度趋势', '#FFE66D', '℃', data.timestamp, data.soil_temp));
+            chartSoilHum.setOption(getOption('土壤湿度趋势', '#1A73E8', '%', data.timestamp, data.soil_humidity));
+
+            // 检测异常 (扩展功能示例：如果温度超过35度，弹窗警告)
+            const lastTemp = data.air_temp[data.air_temp.length - 1];
+            if(lastTemp > 35) {
+                document.getElementById('sys-status').innerHTML = "警告：温度过高";
+                document.getElementById('sys-status').style.color = "red";
+            } else {
+                document.getElementById('sys-status').innerHTML = "运行中";
+                document.getElementById('sys-status').style.color = "#00ffcc";
+            }
+
+        } catch (e) {
+            console.error("Data Fetch Error", e);
+        }
+    }
+
+    // 扩展功能：数据导出
+    function exportData() {
+        window.location.href = "/api/data"; // 简单实现：直接显示JSON，实际可做成CSV下载流
+        alert("正在准备数据导出...（此处演示可调用后端生成CSV下载链接）");
+    }
+    
+    // 扩展功能：预测展示 (仅Alert演示)
+    async function togglePrediction() {
+        const res = await fetch('/api/predict');
+        const data = await res.json();
+        alert(`未来1小时预测温度: ${data.values[0].toFixed(2)}℃`);
+    }
+
+    // 页面加载和定时刷新
+    window.onload = function() {
+        updateStats();
+        updateCharts();
+        
+        // 响应式重绘
+        window.onresize = function() {
+            chartAirTemp.resize();
+            chartAirHum.resize();
+            chartSoilTemp.resize();
+            chartSoilHum.resize();
+        };
+
+        // 每5秒自动更新数据
+        setInterval(() => {
+            updateStats();
+            updateCharts();
+        }, 5000);
+    };
+</script>
+</body>
+</html>
