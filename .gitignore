@@ -75,3 +75,12 @@ node_modules/
 /01-28 SmartAgriculture/SmartAgriculture-main/smartalg/uploads/
 /01-28 SmartAgriculture/SmartAgriculture-main/doc/测试文件列表.md
 /01-28 SmartAgriculture/SmartAgriculture-main/smartalg/__pycache__/y_detect.cpython-*.pyc
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/gru_predictor.py
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/gru_trainer.py
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/train_model.py
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/improved_gru_predictor.py
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/train_improved_model.py
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/best_gru_model_greenhouse_None.pth
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/best_gru_model_greenhouse_1.pth
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/improved_gru_model_greenhouse_1.pth
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/gru_model_greenhouse_1.pth
