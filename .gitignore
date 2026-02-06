@@ -32,5 +32,45 @@ build/
 dist/
 node_modules/
 
+/.trae
+/.idea
+
+
 /01-28 SmartAgriculture/.gitignore
 /01-28 SmartAgriculture/SmartAgriculture-main/frontend-test
+/01-28 SmartAgriculture/.trae/
+/01-28 SmartAgriculture/SmartAgriculture-main/classify/
+/01-28 SmartAgriculture/SmartAgriculture-main/data/
+/01-28 SmartAgriculture/SmartAgriculture-main/models/
+/01-28 SmartAgriculture/SmartAgriculture-main/runs/
+/01-28 SmartAgriculture/SmartAgriculture-main/segment/
+/01-28 SmartAgriculture/SmartAgriculture-main/test/
+/01-28 SmartAgriculture/SmartAgriculture-main/utils/
+/01-28 SmartAgriculture/SmartAgriculture-main/LICENSE
+/01-28 SmartAgriculture/SmartAgriculture-main/__init__.py
+/01-28 SmartAgriculture/SmartAgriculture-main/benchmarks.py
+/01-28 SmartAgriculture/SmartAgriculture-main/check_db_simple.py
+/01-28 SmartAgriculture/SmartAgriculture-main/check_db.py
+/01-28 SmartAgriculture/SmartAgriculture-main/detect.py
+/01-28 SmartAgriculture/SmartAgriculture-main/export.py
+/01-28 SmartAgriculture/SmartAgriculture-main/hubconf.py
+/01-28 SmartAgriculture/SmartAgriculture-main/requirements.txt
+/01-28 SmartAgriculture/SmartAgriculture-main/setup.cfg
+/01-28 SmartAgriculture/SmartAgriculture-main/train.py
+/01-28 SmartAgriculture/SmartAgriculture-main/tutorial.ipynb
+/01-28 SmartAgriculture/SmartAgriculture-main/val.py
+/01-28 SmartAgriculture/SmartAgriculture-main/yolov5.yaml
+/01-28 SmartAgriculture/SmartAgriculture-main/yolov5s-seg.pt
+/01-28 SmartAgriculture/check_db.py
+/01-28 SmartAgriculture/server.error.log
+/01-28 SmartAgriculture/server.log
+/01-28 SmartAgriculture/smart_assistant_flowchart.md
+/01-28 SmartAgriculture/test_all_apis.py
+/01-28 SmartAgriculture/test_functioncall.py
+/01-28 SmartAgriculture/test_redirect.html
+/01-28 SmartAgriculture/模型设计
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/y_detect.py
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/yolo_detect.py
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/results/
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/uploads/
+/01-28 SmartAgriculture/SmartAgriculture-main/smartalg/__pycache__/y_detect.cpython-*.pyc
