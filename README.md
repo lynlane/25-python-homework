@@ -79,12 +79,14 @@
 
 描述：
 
-- 实现了**智能体及其工具**，与用户权限系统、传感器数据系统、设备控制系统等进行稳定交互。支持**多步**和**批量**调用工具。流程图等详细介绍见[实验报告.md](<01-28 SmartAgriculture/SmartAgriculture-main/doc/实验报告.md>)。
+- 实现了**智能体及其工具**，与用户权限系统、传感器数据系统、设备控制系统等进行稳定交互。支持**多步**和**批量**调用工具。详细介绍见[实验报告.md](<01-28 SmartAgriculture/SmartAgriculture-main/doc/实验报告.md>)。
 - 实现了智慧果园系统，包含用户界面、传感器数据显示、基于深度学习和传统统计学的未来数据预测、设备控制界面等。
 
-![alt text](<01-28 SmartAgriculture/SmartAgriculture-main/doc/260205python课设2.drawio.svg>)
+系统时序：
+![系统时序图](<01-28 SmartAgriculture/SmartAgriculture-main/doc/260205python课设2.drawio.svg>)
 
-
+智能助手流程：
+![智能助手流程](<01-28 SmartAgriculture/SmartAgriculture-main/doc/260205python课设3.drawio.svg>)
 
 
 （暂无更多作业）
