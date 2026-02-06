@@ -23,8 +23,7 @@
  **主要技术** ：PYQT，API调用，神经网络训练
 
  **描述** ：
-- 尝试了下最近学的AI，用随机梯度下降获得理论上能满足要求的单层神经网络表达式`x1 - x2 + 2*x3 >= 1`，拟合 `(x1 AND NOT x2) OR x3`逻辑用于闰年判断。理论分析见该作业的 [README.md](10-01%20Calendar/README.md#61-训练目标与网络结构) 。训练代码见 [train.py](10-01%20Calendar/train.py) 。
-- 认为PYQT比C#的WPF更方便。
+- 尝试了下最近学的AI，用随机梯度下降获得表达式`x1 - x2 + 2*x3 >= 1`，等效于 `(x1 AND NOT x2) OR x3`，用于闰年判断，详见 [README.md](10-01%20Calendar/README.md#61-训练目标与网络结构) 和 [train.py](10-01%20Calendar/train.py) 。
 
 
 ### #3 天文星象图 [10-29 AstroCalendar](https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar)
@@ -35,9 +34,9 @@
 
 描述：
 
-- 论时间怎么能缺了天文星象呢？ 把 2023 年写的星盘计算代码加了进去。
+- 天文星象是最初的时间标志，于是 把 2023 年写的星盘计算代码加入了日历。
 - 本项目提供了**高度模块化的天文计算前后端代码**（`AstroChart.py`、`AstroCalculate.py`）。可轻易集成到其他项目中。
-- 可以通过 “布局” 修改各种界面组件是否显示，这里用了设计模式中的工厂模式。
+- 可以通过 “布局” 修改各种界面组件是否显示，这里用了工厂模式。
 
 ![img.png](10-29%20AstroCalendar/res/主界面.png)
 
@@ -47,16 +46,17 @@
 
 **主要功能**：在pythonanywhere上部署flask框架的账号登入登出与简单数据库。
 
-**主要技术**：新技术速通，云服务器部署，flask，网页版本管理，数据库
+**主要技术**：云服务器部署，flask，git，数据库
 
 描述：
 
+- 简单的登录界面与用户管理系统。
 - 2026年2月15日前可以在 https://lynlane.pythonanywhere.com/ 在线体验。
 
 ![登录成功.png](11-15%20Flask_and_Cloud/res/%E7%99%BB%E5%BD%95%E6%88%90%E5%8A%9F.png)
 
 
-### #5 RWKV 的 state 微调与推理[01-17 RWKV](https://gitee.com/Lynlane/25-python-homework/tree/master/01-17%20RWKV/neko-chat-rwkv-chat)
+### #5 RWKV 的 state 微调与推理 [01-17 RWKV](https://gitee.com/Lynlane/25-python-homework/tree/master/01-17%20RWKV/neko-chat-rwkv-chat)
 
 **主要功能**：实现了RWKV模型的state微调，并搭建推理后端和交互前端。
 
@@ -65,17 +65,17 @@
 描述：
 
 - 通过state微调改变RWKV语言风格，体验了类似于梯度下降用于提示词微调的清新感。
-- 搭建了推理后端，用于接收前端的请求并返回模型的推理结果。
-- 搭建了交互前端，用于与用户交互并展示模型的推理结果。
+- 搭建了对该模型来说定制的推理后端，以弥补小模型的缺陷。
+- 简易的对话历史管理。
 
 ![前端运行截图](<01-17 RWKV/neko-chat-rwkv-chat/assets/前端_运行截图.png>)
 
 
-### #6 多步 Function Call 与智慧果园系统 [01-24 RWKV_Chat](https://gitee.com/Lynlane/25-python-homework/tree/master/01-28%20SmartAgriculture)
+### #6 多步批量 Function Call 智能体与智慧果园系统 [01-28 SmartAgriculture](https://gitee.com/Lynlane/25-python-homework/tree/master/01-28%20SmartAgriculture)
 
-**主要功能**：智能助手，支持多步和批量 Function Call 来操作智慧果园系统。
+**主要功能**：智能助手，智慧果园系统。
 
-**主要技术**：智能体及其工具实现，智慧果园系统
+**主要技术**：智能体及其工具实现，数据库系统
 
 描述：
 
