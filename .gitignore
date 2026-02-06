@@ -19,12 +19,12 @@ model_design.html
 logs/
 
 test_*.py
+test_*.html
 *_test.py
 
-
+模型设计
 .idea/
-
-
+临时文档/
 
 test_images/
 export/
