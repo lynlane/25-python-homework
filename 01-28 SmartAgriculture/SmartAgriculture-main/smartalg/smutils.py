@@ -26,7 +26,7 @@ def get_history_sensordata(gid, sd, ed):
         end_datetime = datetime.strptime(ed, '%Y-%m-%d %H:%M')
         
         # 添加调试信息
-        print(f"查询条件：greenhouse_id={gid}, start_datetime={start_datetime}, end_datetime={end_datetime}")
+        # print(f"查询条件：greenhouse_id={gid}, start_datetime={start_datetime}, end_datetime={end_datetime}")
         
         history = db.session.query(SensorData).filter(
             and_(
@@ -38,14 +38,14 @@ def get_history_sensordata(gid, sd, ed):
         l = [x.to_dict() for x in history]
         
         # 添加调试信息
-        print(f"查询结果数量：{len(l)}")
-        if l:
-            print(f"第一条数据时间：{l[0]['dt']}")
-            print(f"最后一条数据时间：{l[-1]['dt']}")
+        # print(f"查询结果数量：{len(l)}")
+        # if l:
+        #     print(f"第一条数据时间：{l[0]['dt']}")
+        #     print(f"最后一条数据时间：{l[-1]['dt']}")
         
         return l
     except Exception as e:
-        print(f"查询历史数据失败：{str(e)}")
+        # print(f"查询历史数据失败：{str(e)}")
         return []
 
 
@@ -56,8 +56,10 @@ def median_filter(data, window_size=5):
     
     smoothed = np.zeros_like(data)
     for i in range(len(data)):
-        start = max(0, i - window_size + 1)
-        end = i + 1
+        # 使用对称窗口，确保平滑数据与原始数据时间对齐
+        half_window = window_size // 2
+        start = max(0, i - half_window)
+        end = min(len(data), i + half_window + 1)
         window = data[start:end]
         # 对窗口内的数据进行排序，取中间值
         smoothed[i] = np.median(window)
@@ -71,8 +73,10 @@ def moving_average_filter(data, window_size=5):
     
     smoothed = np.zeros_like(data)
     for i in range(len(data)):
-        start = max(0, i - window_size + 1)
-        end = i + 1
+        # 使用对称窗口，确保平滑数据与原始数据时间对齐
+        half_window = window_size // 2
+        start = max(0, i - half_window)
+        end = min(len(data), i + half_window + 1)
         window = data[start:end]
         # 计算窗口内数据的平均值
         smoothed[i] = np.mean(window)
@@ -97,25 +101,17 @@ def gaussian_filter(data, window_size=5, sigma=1.0):
     if len(data) < window_size:
         return data
     
-    # 生成高斯权重
-    window = np.arange(window_size)
-    gaussian_weights = np.exp(-0.5 * ((window - window_size // 2) / sigma) ** 2)
-    gaussian_weights /= np.sum(gaussian_weights)  # 归一化
-    
     smoothed = np.zeros_like(data)
     for i in range(len(data)):
         start = max(0, i - window_size // 2)
         end = min(len(data), i + window_size // 2 + 1)
         window_data = data[start:end]
         
-        # 如果窗口数据不足，填充边缘值
-        if len(window_data) < window_size:
-            padding_left = max(0, window_size // 2 - i)
-            padding_right = max(0, (window_size // 2 + i + 1) - len(data))
-            padded_data = [data[0]] * padding_left + list(window_data) + [data[-1]] * padding_right
-            window_data = np.array(padded_data)
-        else:
-            window_data = np.array(window_data)
+        # 为当前窗口生成匹配长度的高斯权重
+        current_window_size = len(window_data)
+        window = np.arange(current_window_size)
+        gaussian_weights = np.exp(-0.5 * ((window - current_window_size // 2) / sigma) ** 2)
+        gaussian_weights /= np.sum(gaussian_weights)  # 归一化
         
         # 应用高斯权重
         smoothed[i] = np.sum(window_data * gaussian_weights)
@@ -259,13 +255,13 @@ def wavelet_denoising(data, wavelet='db4', level=1):
         return data
 
 
-def mad_filter(data, window_size=5, threshold=3.5):
-    """中值绝对偏差滤波，用于检测和去除异常值
+def weighted_moving_average_filter(data, weights=None, window_size=5):
+    """移动加权平均滤波（WMA），对滑动窗口内的数据赋予不同权重
     
     Args:
         data: 原始数据列表
+        weights: 权重列表，长度应等于window_size
         window_size: 窗口大小
-        threshold: 异常值检测阈值
     
     Returns:
         平滑后的数据列表
@@ -273,19 +269,30 @@ def mad_filter(data, window_size=5, threshold=3.5):
     if len(data) < window_size:
         return data
     
-    smoothed = data.copy()
+    # 如果未提供权重，使用线性递增权重
+    if weights is None:
+        weights = np.linspace(1, window_size, window_size)
+    elif len(weights) != window_size:
+        # 如果权重长度与窗口大小不匹配，重新生成
+        weights = np.linspace(1, window_size, window_size)
     
-    for i in range(window_size//2, len(data) - window_size//2):
-        window = data[i - window_size//2 : i + window_size//2 + 1]
-        median = np.median(window)
-        mad = np.median(np.abs(window - median))
+    # 归一化权重
+    weights = weights / np.sum(weights)
+    
+    smoothed = np.zeros_like(data)
+    for i in range(len(data)):
+        # 使用对称窗口，确保平滑数据与原始数据时间对齐
+        half_window = window_size // 2
+        start = max(0, i - half_window)
+        end = min(len(data), i + half_window + 1)
+        window = data[start:end]
         
-        # 计算Z分数
-        if mad > 0:
-            z_score = abs(data[i] - median) / mad
-            if z_score > threshold:
-                # 替换异常值为中值
-                smoothed[i] = median
+        # 重新生成与当前窗口长度匹配的权重
+        adjusted_weights = np.linspace(1, len(window), len(window))
+        adjusted_weights = adjusted_weights / np.sum(adjusted_weights)
+        
+        # 应用加权平均
+        smoothed[i] = np.sum(window * adjusted_weights)
     return smoothed
 
 
@@ -303,7 +310,7 @@ def smooth_data(data, method='median', params=None):
                 'kalman'（卡尔曼滤波）、
                 'bilateral'（双边滤波）、
                 'wavelet'（小波去噪）、
-                'mad'（中值绝对偏差滤波）
+                'weighted_moving_average'（加权移动平均）
         params: 算法参数，字典类型
     
     Returns:
@@ -318,38 +325,38 @@ def smooth_data(data, method='median', params=None):
     smoothed_result = None
     
     if method == 'median':
-        window_size = params.get('window_size', calculate_optimal_window_size(len(data)))
+        window_size = params.get('window_size', 15)
         smoothed_result = median_filter(data_np, window_size)
     elif method == 'moving_average':
-        window_size = params.get('window_size', calculate_optimal_window_size(len(data)))
+        window_size = params.get('window_size', 8)
         smoothed_result = moving_average_filter(data_np, window_size)
     elif method == 'exponential':
         alpha = params.get('alpha', 0.3)
         smoothed_result = exponential_smoothing(data_np, alpha)
     elif method == 'gaussian':
-        window_size = params.get('window_size', calculate_optimal_window_size(len(data)))
-        sigma = params.get('sigma', 1.0)
+        window_size = params.get('window_size', 9)
+        sigma = params.get('sigma', 500)
         smoothed_result = gaussian_filter(data_np, window_size, sigma)
     elif method == 'low_pass':
         cutoff = params.get('cutoff', 0.3)
         smoothed_result = low_pass_filter(data_np, cutoff)
     elif method == 'kalman':
         q = params.get('q', 0.1)
-        r = params.get('r', 0.1)
+        r = params.get('r', 0.97)
         smoothed_result = kalman_filter(data_np, q, r)
     elif method == 'bilateral':
-        window_size = params.get('window_size', calculate_optimal_window_size(len(data)))
-        sigma_d = params.get('sigma_d', 1.0)
-        sigma_r = params.get('sigma_r', 1.0)
+        window_size = params.get('window_size', 10)
+        sigma_d = params.get('sigma_d', 50)
+        sigma_r = params.get('sigma_r', 50)
         smoothed_result = bilateral_filter(data_np, window_size, sigma_d, sigma_r)
     elif method == 'wavelet':
         wavelet = params.get('wavelet', 'db4')
-        level = params.get('level', 1)
+        level = params.get('level', 5)
         smoothed_result = wavelet_denoising(data_np, wavelet, level)
-    elif method == 'mad':
+    elif method == 'weighted_moving_average':
         window_size = params.get('window_size', calculate_optimal_window_size(len(data)))
-        threshold = params.get('threshold', 3.5)
-        smoothed_result = mad_filter(data_np, window_size, threshold)
+        weights = params.get('weights', None)
+        smoothed_result = weighted_moving_average_filter(data_np, weights, window_size)
     else:
         # 默认使用中位滤波
         window_size = params.get('window_size', calculate_optimal_window_size(len(data)))
@@ -387,18 +394,18 @@ def random_generate_data(dt=None):
     # 调用传感器读取模块的随机数据生成函数
     data = sensor_random_generate_data(dt=dt)
     
-    print(data['carbon_dioxide'], data['air_temperature'], data['air_moisture'],
-          data['light_intensity'], data['soil_temperature'], data['soil_moisture'])
+    # print(data['carbon_dioxide'], data['air_temperature'], data['air_moisture'],
+    #       data['light_intensity'], data['soil_temperature'], data['soil_moisture'])
     
     return data
 
 
-def convert_orm_to_showing_sensor_data(sensor_data_list, real_data_end_time=None, smooth_method='median', smooth_params=None):
-    print(f"\n=== 开始转换数据 ===")
-    print(f"原始数据数量: {len(sensor_data_list)}")
-    print(f"真实数据截止时间: {real_data_end_time}")
-    print(f"平滑算法: {smooth_method}")
-    print(f"平滑参数: {smooth_params}")
+def convert_orm_to_showing_sensor_data(sensor_data_list, real_data_end_time=None, smooth_method='median', smooth_params=None, greenhouse_id=None):
+    # print(f"\n=== 开始转换数据 ===")
+    # print(f"原始数据数量: {len(sensor_data_list)}")
+    # print(f"真实数据截止时间: {real_data_end_time}")
+    # print(f"平滑算法: {smooth_method}")
+    # print(f"平滑参数: {smooth_params}")
     
     return_msg = {
         "chat1": {
@@ -466,8 +473,8 @@ def convert_orm_to_showing_sensor_data(sensor_data_list, real_data_end_time=None
         soil_moistures.append(sensor_data['soil_moisture'])
         
         # 打印前5条原始数据用于调试
-        if i < 5:
-            print(f"原始数据{i+1}: {sensor_data}")
+        # if i < 5:
+        #     print(f"原始数据{i+1}: {sensor_data}")
     
     # 找到真实数据和预测数据的分界点
     real_data_end_index = len(dates)
@@ -480,7 +487,7 @@ def convert_orm_to_showing_sensor_data(sensor_data_list, real_data_end_time=None
                 real_data_end_index = i
                 break
     
-    print(f"真实数据行数: {real_data_end_index}, 预测数据行数: {len(dates) - real_data_end_index}")
+    # print(f"真实数据行数: {real_data_end_index}, 预测数据行数: {len(dates) - real_data_end_index}")
     
     # 仅对真实数据应用中位滤波算法
     smoothed_air_temperatures = []
@@ -508,7 +515,7 @@ def convert_orm_to_showing_sensor_data(sensor_data_list, real_data_end_time=None
             smooth_params = {}
         smooth_params.setdefault('window_size', window_size)
         
-        print(f"\n对真实数据应用{smooth_method}平滑算法，真实数据长度: {real_data_length}, 窗口大小: {window_size}")
+        # print(f"[DEBUG] 转换数据 - 应用{smooth_method}平滑算法，真实数据长度: {real_data_length}, 平滑参数: {smooth_params}")
         
         # 应用平滑处理
         smoothed_air_temps = smooth_data(real_air_temps, smooth_method, smooth_params)
@@ -534,10 +541,38 @@ def convert_orm_to_showing_sensor_data(sensor_data_list, real_data_end_time=None
         smoothed_soil_temperatures = soil_temperatures
         smoothed_soil_moistures = soil_moistures
     
-    print(f"原始温度数据长度: {len(air_temperatures)}, 处理后平滑温度长度: {len(smoothed_air_temperatures)}")
-    if len(air_temperatures) > 0:
-        print(f"前5个原始温度: {air_temperatures[:5]}")
-        print(f"前5个处理后温度: {smoothed_air_temperatures[:5]}")
+    # print(f"原始温度数据长度: {len(air_temperatures)}, 处理后平滑温度长度: {len(smoothed_air_temperatures)}")
+    # if len(air_temperatures) > 0:
+    #     print(f"前5个原始温度: {air_temperatures[:5]}")
+    #     print(f"前5个处理后温度: {smoothed_air_temperatures[:5]}")
+
+    # 检查大棚内的传感器状态
+    enabled_sensor_types = []
+    if greenhouse_id:
+        from flask_models import Sensor
+        # 获取大棚内所有开启的传感器
+        enabled_sensors = db.session.query(Sensor).filter(
+            Sensor.greenhouse_id == greenhouse_id,
+            Sensor.status == 1
+        ).all()
+        
+        # 提取开启的传感器类型
+        for sensor in enabled_sensors:
+            sensor_type = sensor.sensor_type
+            if sensor_type == "空气温度传感器":
+                enabled_sensor_types.append("air_temperature")
+            elif sensor_type == "空气湿度传感器":
+                enabled_sensor_types.append("air_moisture")
+            elif sensor_type == "二氧化碳浓度传感器":
+                enabled_sensor_types.append("carbon_dioxide")
+            elif sensor_type == "光照传感器":
+                enabled_sensor_types.append("light_intensity")
+            elif sensor_type == "土壤温度传感器":
+                enabled_sensor_types.append("soil_temperature")
+            elif sensor_type == "土壤湿度传感器":
+                enabled_sensor_types.append("soil_moisture")
+        
+        # print(f"开启的传感器类型: {enabled_sensor_types}")
 
     # 构建返回数据
     for i in range(len(dates)):
@@ -546,58 +581,64 @@ def convert_orm_to_showing_sensor_data(sensor_data_list, real_data_end_time=None
         # 判断当前数据是真实数据还是预测数据
         is_real_data = i < real_data_end_index
         
-        # 空气温度 - 被预测，完整显示真实数据+预测数据
-        chat1_rows.append({
-            "日期": dt, 
-            "空气温度": air_temperatures[i] if is_real_data else None,  # 真实数据显示，预测数据不显示
-            "平滑温度": float(smoothed_air_temperatures[i])  # 真实数据部分平滑，预测数据部分直接使用原始预测值
-        })
+        # 空气温度 - 只有当传感器开启时才返回
+        if "air_temperature" in enabled_sensor_types or not enabled_sensor_types:
+            chat1_rows.append({
+                "日期": dt, 
+                "空气温度": air_temperatures[i] if is_real_data else None,  # 真实数据显示，预测数据不显示
+                "平滑温度": float(smoothed_air_temperatures[i])  # 真实数据部分平滑，预测数据部分直接使用原始预测值
+            })
 
-        # 空气湿度 - 被预测，完整显示真实数据+预测数据
-        chat2_rows.append({
-            "日期": dt, 
-            "空气湿度": air_moistures[i] if is_real_data else None,
-            "平滑湿度": float(smoothed_air_moistures[i])
-        })
+        # 空气湿度 - 只有当传感器开启时才返回
+        if "air_moisture" in enabled_sensor_types or not enabled_sensor_types:
+            chat2_rows.append({
+                "日期": dt, 
+                "空气湿度": air_moistures[i] if is_real_data else None,
+                "平滑湿度": float(smoothed_air_moistures[i])
+            })
 
-        # 二氧化碳浓度 - 未被预测，完整显示真实数据，预测数据只显示原始值但不显示平滑值
-        chat3_rows.append({
-            "日期": dt, 
-            "二氧化碳浓度": carbon_dioxides[i] if is_real_data else None,
-            "平滑二氧化碳": float(smoothed_carbon_dioxides[i]) if is_real_data else None
-        })
+        # 二氧化碳浓度 - 只有当传感器开启时才返回
+        if "carbon_dioxide" in enabled_sensor_types or not enabled_sensor_types:
+            chat3_rows.append({
+                "日期": dt, 
+                "二氧化碳浓度": carbon_dioxides[i] if is_real_data else None,
+                "平滑二氧化碳": float(smoothed_carbon_dioxides[i])
+            })
 
-        # 光照度 - 被预测，完整显示真实数据+预测数据
-        chat4_rows.append({
-            "日期": dt, 
-            "光照度": light_intensities[i] if is_real_data else None,
-            "平滑光照度": float(smoothed_light_intensities[i])
-        })
+        # 光照度 - 只有当传感器开启时才返回
+        if "light_intensity" in enabled_sensor_types or not enabled_sensor_types:
+            chat4_rows.append({
+                "日期": dt, 
+                "光照度": light_intensities[i] if is_real_data else None,
+                "平滑光照度": float(smoothed_light_intensities[i])
+            })
 
-        # 土壤温度 - 未被预测，完整显示真实数据，预测数据只显示原始值但不显示平滑值
-        chat5_rows.append({
-            "日期": dt, 
-            "土壤温度": soil_temperatures[i] if is_real_data else None,
-            "平滑土壤温度": float(smoothed_soil_temperatures[i]) if is_real_data else None
-        })
+        # 土壤温度 - 只有当传感器开启时才返回
+        if "soil_temperature" in enabled_sensor_types or not enabled_sensor_types:
+            chat5_rows.append({
+                "日期": dt, 
+                "土壤温度": soil_temperatures[i] if is_real_data else None,
+                "平滑土壤温度": float(smoothed_soil_temperatures[i])
+            })
 
-        # 土壤湿度 - 未被预测，完整显示真实数据，预测数据只显示原始值但不显示平滑值
-        chat6_rows.append({
-            "日期": dt, 
-            "土壤湿度": soil_moistures[i] if is_real_data else None,
-            "平滑土壤湿度": float(smoothed_soil_moistures[i]) if is_real_data else None
-        })
+        # 土壤湿度 - 只有当传感器开启时才返回
+        if "soil_moisture" in enabled_sensor_types or not enabled_sensor_types:
+            chat6_rows.append({
+                "日期": dt, 
+                "土壤湿度": soil_moistures[i] if is_real_data else None,
+                "平滑土壤湿度": float(smoothed_soil_moistures[i])
+            })
 
     # 添加日志，检查返回数据结构
-    print("\n=== 转换后的数据结构 ===")
-    print(f"chat1 columns: {return_msg['chat1']['columns']}")
-    if chat1_rows and len(chat1_rows) > 0:
-        print(f"chat1 数据行数: {len(chat1_rows)}")
-        print(f"chat1 第一行数据: {chat1_rows[0]}")
-        print(f"chat1 最后一行数据: {chat1_rows[-1]}")
-        print(f"是否包含空气温度: {'空气温度' in chat1_rows[0]}")
-        print(f"是否包含平滑温度: {'平滑温度' in chat1_rows[0]}")
-        print(f"温度值类型: {type(chat1_rows[0]['空气温度']) if chat1_rows[0]['空气温度'] is not None else 'None'}, 平滑温度值类型: {type(chat1_rows[0]['平滑温度'])}")
+    # print("\n=== 转换后的数据结构 ===")
+    # print(f"chat1 columns: {return_msg['chat1']['columns']}")
+    # if chat1_rows and len(chat1_rows) > 0:
+    #     print(f"chat1 数据行数: {len(chat1_rows)}")
+    #     print(f"chat1 第一行数据: {chat1_rows[0]}")
+    #     print(f"chat1 最后一行数据: {chat1_rows[-1]}")
+    #     print(f"是否包含空气温度: {'空气温度' in chat1_rows[0]}")
+    #     print(f"是否包含平滑温度: {'平滑温度' in chat1_rows[0]}")
+    #     print(f"温度值类型: {type(chat1_rows[0]['空气温度']) if chat1_rows[0]['空气温度'] is not None else 'None'}, 平滑温度值类型: {type(chat1_rows[0]['平滑温度'])}")
     
     return_msg['chat1']['rows'] = chat1_rows
     return_msg['chat2']['rows'] = chat2_rows
@@ -606,8 +647,8 @@ def convert_orm_to_showing_sensor_data(sensor_data_list, real_data_end_time=None
     return_msg['chat5']['rows'] = chat5_rows
     return_msg['chat6']['rows'] = chat6_rows
     
-    print("=== 数据转换完成 ===\n")
+    # print("=== 数据转换完成 ===\n")
     return return_msg
 
 
-random_generate_data()
+# random_generate_data()

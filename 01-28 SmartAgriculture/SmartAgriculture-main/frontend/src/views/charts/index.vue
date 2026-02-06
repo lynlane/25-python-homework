@@ -9,7 +9,7 @@
             size="small"
             label-width="140px"
           >
-            <el-form-item label="大棚编号：">
+            <el-form-item label="种植区编号：">
               <el-select placeholder="请选择" v-model="listQuery.greenhouse_id">
                 <el-option 
                   v-for="item in greenhouses"
@@ -34,7 +34,7 @@
               size="small">
             </el-date-picker>
 
-            <el-form-item label="显示预测：">
+            <el-form-item v-if="canShowPredictSwitch" label="显示预测：">
               <el-switch v-model="showPredict" size="small"></el-switch>
             </el-form-item>
 
@@ -65,15 +65,13 @@
                   </el-popover>
                 </div>
                 
-                <!-- 中位滤波、移动平均、高斯滤波、双边滤波、MAD滤波共有的window_size参数 -->
-                <template v-if="['median', 'moving_average', 'gaussian', 'bilateral', 'mad'].includes(smoothMethod)">
+                <!-- 中位滤波、移动平均、高斯滤波、双边滤波共有的window_size参数 -->
+                <template v-if="['median', 'moving_average', 'gaussian', 'bilateral'].includes(smoothMethod)">
                   <div class="param-item">
                     <span class="param-label">window_size</span>
                     <el-input-number 
                       v-model="smoothParams.window_size" 
-                      :min="3" 
-                      :max="21" 
-                      :step="2" 
+                      :min="1" 
                       size="small"
                       placeholder="窗口大小">
                     </el-input-number>
@@ -86,9 +84,9 @@
                     <span class="param-label">α</span>
                     <el-input-number 
                       v-model="smoothParams.alpha" 
-                      :min="0.1" 
-                      :max="0.9" 
-                      :step="0.1" 
+                      :min="0.01" 
+                      :max="0.99" 
+                      :step="0.01" 
                       size="small"
                       placeholder="平滑系数">
                     </el-input-number>
@@ -101,9 +99,9 @@
                     <span class="param-label">cutoff</span>
                     <el-input-number 
                       v-model="smoothParams.cutoff" 
-                      :min="0.1" 
-                      :max="0.9" 
-                      :step="0.1" 
+                      :min="0.01" 
+                      :max="0.99" 
+                      :step="0.01" 
                       size="small"
                       placeholder="截止频率">
                     </el-input-number>
@@ -117,8 +115,7 @@
                     <el-input-number 
                       v-model="smoothParams.q" 
                       :min="0.01" 
-                      :max="1.0" 
-                      :step="0.05" 
+                      :step="0.01" 
                       size="small"
                       placeholder="过程噪声">
                     </el-input-number>
@@ -128,8 +125,7 @@
                     <el-input-number 
                       v-model="smoothParams.r" 
                       :min="0.01" 
-                      :max="1.0" 
-                      :step="0.05" 
+                      :step="0.01" 
                       size="small"
                       placeholder="测量噪声">
                     </el-input-number>
@@ -142,9 +138,8 @@
                     <span class="param-label">σ</span>
                     <el-input-number 
                       v-model="smoothParams.sigma" 
-                      :min="0.5" 
-                      :max="5.0" 
-                      :step="0.5" 
+                      :min="0.1" 
+                      :step="0.1" 
                       size="small"
                       placeholder="高斯标准差">
                     </el-input-number>
@@ -157,9 +152,8 @@
                     <span class="param-label">σ_d</span>
                     <el-input-number 
                       v-model="smoothParams.sigma_d" 
-                      :min="0.5" 
-                      :max="5.0" 
-                      :step="0.5" 
+                      :min="0.1" 
+                      :step="0.1" 
                       size="small"
                       placeholder="空间标准差">
                     </el-input-number>
@@ -168,9 +162,8 @@
                     <span class="param-label">σ_r</span>
                     <el-input-number 
                       v-model="smoothParams.sigma_r" 
-                      :min="0.5" 
-                      :max="10.0" 
-                      :step="0.5" 
+                      :min="0.1" 
+                      :step="0.1" 
                       size="small"
                       placeholder="值域标准差">
                     </el-input-number>
@@ -196,7 +189,6 @@
                     <el-input-number 
                       v-model="smoothParams.level" 
                       :min="1" 
-                      :max="5" 
                       :step="1" 
                       size="small"
                       placeholder="分解层数">
@@ -204,20 +196,22 @@
                   </div>
                 </template>
                 
-                <!-- MAD滤波的threshold参数 -->
-                <template v-if="smoothMethod === 'mad'">
+
+                
+                <!-- 移动加权平均滤波的参数 -->
+                <template v-if="smoothMethod === 'weighted_moving_average'">
                   <div class="param-item">
-                    <span class="param-label">threshold</span>
+                    <span class="param-label">window_size</span>
                     <el-input-number 
-                      v-model="smoothParams.threshold" 
-                      :min="2.0" 
-                      :max="5.0" 
-                      :step="0.5" 
+                      v-model="smoothParams.window_size" 
+                      :min="1" 
                       size="small"
-                      placeholder="异常值阈值">
+                      placeholder="窗口大小">
                     </el-input-number>
                   </div>
                 </template>
+                
+
               </div>
             </el-form-item>
 
@@ -225,9 +219,13 @@
             <el-button
               style="float:right;margin-right: 15px"
               @click="handleSearchList()"
+              :loading="refreshLoading"
+              :disabled="refreshLoading"
               size="small"
-              >刷新</el-button
-            >
+              >
+              <template v-if="refreshLoading">刷新中...</template>
+              <template v-else>刷新</template>
+            </el-button>
             </el-form-item>
           </el-form>
         </div>
@@ -491,6 +489,7 @@ export default {
     return {
       listQuery: Object.assign({}, defaultListQuery),
       listLoading: false,
+      refreshLoading: false, // 刷新按钮加载状态
       greenhouses: [],
       showPredict: true, // 显示/隐藏预测的开关
       currentTime: null, // 当前时间，用于图表中的垂直虚线
@@ -503,9 +502,9 @@ export default {
         chat6: { columns: ['日期', '土壤湿度', '平滑土壤湿度'], rows: [] }
       },
       // 平滑算法选择
-      smoothMethod: 'median', // 默认使用中位滤波
+      smoothMethod: 'bilateral', // 默认使用双边滤波
       // 平滑算法选项
-      smoothMethods: [
+      allSmoothMethods: [
         { value: 'median', label: '中位滤波' },
         { value: 'moving_average', label: '移动平均' },
         { value: 'exponential', label: '指数平滑' },
@@ -514,21 +513,25 @@ export default {
         { value: 'kalman', label: '卡尔曼滤波' },
         { value: 'bilateral', label: '双边滤波' },
         { value: 'wavelet', label: '小波去噪' },
-        { value: 'mad', label: '中值绝对偏差滤波' }
+        { value: 'weighted_moving_average', label: '移动加权平均' }
       ],
+      // 预测模型设置
+      predictionSettings: {
+        allowPrediction: true,
+        defaultShowPrediction: false
+      },
       // 平滑算法参数
       smoothParams: {
-        window_size: 5,  // 默认窗口大小
+        window_size: 10,  // 默认窗口大小
         alpha: 0.3,       // 默认平滑系数
         cutoff: 0.3,      // 默认截止频率
         q: 0.1,           // 默认过程噪声
         r: 0.1,           // 默认测量噪声
         sigma: 1.0,       // 默认高斯标准差
-        sigma_d: 1.0,      // 默认空间标准差
-        sigma_r: 1.0,      // 默认值域标准差
+        sigma_d: 50,      // 默认空间标准差
+        sigma_r: 50,      // 默认值域标准差
         wavelet: 'db4',    // 默认小波基
         level: 1,          // 默认分解层数
-        threshold: 3.5     // 默认异常值阈值
       },
       // 算法信息配置
       algorithmInfos: {
@@ -564,9 +567,9 @@ export default {
           title: '小波去噪',
           content: '公式：\n1. 小波分解：x = W*c + e\n2. 阈值处理：c = T(c, λ)\n3. 小波重构：y = W*c\n参数含义：wavelet为小波基，level为分解层数\n操作意义：不同小波基适合不同类型信号，分解层数控制细节保留程度\n功能性质：适合处理非平稳信号，能有效去除噪声同时保留信号特征'
         },
-        mad: {
-          title: '中值绝对偏差滤波',
-          content: '公式：\n1. 计算中值m = median(x)\n2. 计算绝对偏差d[i] = |x[i]-m|\n3. 计算MAD = median(d)\n4. 去除超过m±k*MAD的值\n参数含义：window_size为窗口大小，threshold(k)为异常值阈值\n操作意义：k越大，允许的偏差范围越大\n功能性质：适合检测和去除异常值，对离群点不敏感'
+        weighted_moving_average: {
+          title: '移动加权平均滤波',
+          content: '公式：y[i] = Σ(w[j]*x[j]) / Σ(w[j])\n参数含义：window_size为窗口大小，w[j]为权重数组\n操作意义：越靠近当前时刻的权重越高，既平滑噪声，又让曲线贴合真实趋势\n功能性质：适合农业慢变数据，能精准捕捉峰谷值，无明显偏移'
         }
       }
     };
@@ -578,6 +581,43 @@ export default {
         title: '未知算法',
         content: '暂无算法信息'
       };
+    },
+    // 根据界面管理设置生成实际显示的平滑算法列表
+    smoothMethods() {
+      const savedAlgorithms = localStorage.getItem('interface.algorithms');
+      const savedAlgorithmOrder = localStorage.getItem('interface.algorithmOrder');
+      
+      let selectedValues = [];
+      if (savedAlgorithms) {
+        selectedValues = JSON.parse(savedAlgorithms);
+      } else {
+        // 默认选择所有算法
+        selectedValues = this.allSmoothMethods.map(alg => alg.value);
+      }
+      
+      // 获取可用的算法
+      const availableAlgorithms = this.allSmoothMethods.filter(alg => selectedValues.includes(alg.value));
+      
+      // 根据保存的排序顺序排序
+      if (savedAlgorithmOrder) {
+        const algorithmOrder = JSON.parse(savedAlgorithmOrder);
+        // 按照排序顺序排列可用算法
+        return algorithmOrder
+          .map(value => availableAlgorithms.find(alg => alg.value === value))
+          .filter(Boolean);
+      } else {
+        // 默认按照原顺序
+        return availableAlgorithms;
+      }
+    },
+    // 是否允许显示预测开关
+    canShowPredictSwitch() {
+      const savedPrediction = localStorage.getItem('interface.prediction');
+      if (savedPrediction) {
+        const predictionSettings = JSON.parse(savedPrediction);
+        return predictionSettings.allowPrediction;
+      }
+      return true;
     }
   },
   watch: {
@@ -614,19 +654,23 @@ export default {
     }
   },
   created() {
-    // 设置默认时间范围为当前时间-24h到当前时间
-    const endDate = new Date();
-    const startDate = new Date(endDate.getTime() - 24 * 60 * 60 * 1000);
-    // 格式化日期为yyyy-MM-dd HH:mm格式
-    const formatDate = (date) => {
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, '0');
-      const day = String(date.getDate()).padStart(2, '0');
-      const hours = String(date.getHours()).padStart(2, '0');
-      const minutes = String(date.getMinutes()).padStart(2, '0');
-      return `${year}-${month}-${day} ${hours}:${minutes}`;
-    };
-    this.listQuery.searchDate = [formatDate(startDate), formatDate(endDate)];
+        // 加载界面管理设置
+        this.loadInterfaceSettings();
+        
+        // 设置默认时间范围为当前时间-24h到当前时间+1h，这样会包含未来时间，触发预测
+        const now = new Date();
+        const startDate = new Date(now.getTime() - 24 * 60 * 60 * 1000); // 过去24小时
+        const endDate = new Date(now.getTime() + 60 * 60 * 1000); // 未来1小时
+        // 格式化日期为yyyy-MM-dd HH:mm格式
+        const formatDate = (date) => {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            return `${year}-${month}-${day} ${hours}:${minutes}`;
+        };
+        this.listQuery.searchDate = [formatDate(startDate), formatDate(endDate)];
     
     this.initWebSocket();
     fetchGreenhouseList().then(res => {
@@ -637,14 +681,43 @@ export default {
         this.handleSearchList();
       }
     }).catch(error => {
-      console.error('获取大棚列表失败:', error);
-      this.$message.error('获取大棚列表失败');
+      console.error('获取种植区列表失败:', error);
+      this.$message.error('获取种植区列表失败');
     })
   },
   methods: {
+    // 加载界面管理设置
+    loadInterfaceSettings() {
+      // 加载预测模型设置
+      const savedPrediction = localStorage.getItem('interface.prediction');
+      if (savedPrediction) {
+        const predictionSettings = JSON.parse(savedPrediction);
+        this.predictionSettings = predictionSettings;
+        // 设置默认显示预测值
+        if (predictionSettings.allowPrediction) {
+          this.showPredict = predictionSettings.defaultShowPrediction;
+        } else {
+          this.showPredict = false;
+        }
+      }
+      
+      // 加载平滑算法设置
+      const savedAlgorithms = localStorage.getItem('interface.algorithms');
+      if (savedAlgorithms) {
+        const selectedValues = JSON.parse(savedAlgorithms);
+        // 确保当前选择的算法在可用列表中
+        if (!selectedValues.includes(this.smoothMethod)) {
+          // 如果当前算法不在可用列表中，选择第一个可用算法
+          if (selectedValues.length > 0) {
+            this.smoothMethod = selectedValues[0];
+          }
+        }
+      }
+    },
     getListRealtime() {
       console.log('=== 开始获取实时数据 ===');
       this.listLoading = true;
+      this.refreshLoading = true; // 设置刷新按钮加载状态
       // 添加预测开关信息到请求参数
       const requestParams = {
         ...this.listQuery,
@@ -652,6 +725,7 @@ export default {
       };
       getChartListRealtime(requestParams).then(response => {
         this.listLoading = false;
+        this.refreshLoading = false; // 重置刷新按钮加载状态
         console.log('=== 实时数据响应详情 ===');
         console.log('完整响应数据:', response);
         
@@ -681,6 +755,7 @@ export default {
         console.log('图表列表:', Object.keys(this.datas));
       }).catch(error => {
         this.listLoading = false;
+        this.refreshLoading = false; // 重置刷新按钮加载状态
         console.error('获取实时数据失败:', error);
         this.$message.error('获取实时数据失败');
       });
@@ -695,7 +770,8 @@ export default {
     handleSearchList() {
       console.log('=== 开始搜索数据 ===');
       console.log('搜索条件:', this.listQuery);
-      this.listLoading = true
+      this.listLoading = true;
+      this.refreshLoading = true; // 设置刷新按钮加载状态
       if (this.listQuery.searchDate) {
         console.log("=== 获取历史数据 ===");
         stopChartListRealtime()
@@ -710,6 +786,7 @@ export default {
         };
         getChartList(requestParams).then(res => {
           console.log('=== 历史数据响应详情 ===');
+          console.log('请求参数:', requestParams);
           console.log('完整响应数据:', res);
           
           // 提取并保存当前时间
@@ -733,18 +810,20 @@ export default {
           }
           
           this.listLoading = false;
+          this.refreshLoading = false; // 重置刷新按钮加载状态
           // 处理数据，只显示被预测参数的预测数据
           this.datas = this.processChartData(res.data);
           console.log('=== 更新datas后的数据结构 ===');
           console.log('图表列表:', Object.keys(this.datas));
         }).catch(error => {
           this.listLoading = false;
+          this.refreshLoading = false; // 重置刷新按钮加载状态
           console.error('获取历史数据失败:', error);
           this.$message.error('获取历史数据失败');
         })
       } else {
         console.log("=== 获取实时数据 ===");
-        this.getListRealtime()
+        this.getListRealtime();
       }
     },
 
@@ -762,7 +841,6 @@ export default {
     },
     websocketonerror(){//连接建立失败重连
       console.error('WebSocket连接建立失败，准备重连');
-      this.$message.error("WebSocket连接建立失败，准备重连")
       this.initWebSocket();
     },
     websocketonmessage(e){ //数据接收

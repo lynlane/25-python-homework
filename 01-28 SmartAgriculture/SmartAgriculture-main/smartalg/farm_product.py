@@ -4,9 +4,10 @@ from flask_models import *
 from smutils import *
 
 
-# ============================农产品种植物管理===============================
+# ============================树种管理===============================
+# 注意：前端树种管理界面已被删除，仅保留后端API逻辑
 
-# 新增种植物-tested
+# 新增树种-tested
 # json示例 {"name":"胡萝卜","latest_date":"2023-03-01","greenhouse_name":"西部三号温室"}
 @app.route('/farmproduct/insert', methods=["POST"])
 def insert_farmproduct():

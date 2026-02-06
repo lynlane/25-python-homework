@@ -47,6 +47,7 @@ class Sensor(db.Model):
     greenhouse_id = db.Column(db.Integer, db.ForeignKey(
         't_greenhouse.id'), nullable=False)
     alert_threshold = db.Column(db.Float(precision="10,2"), nullable=False)
+    status = db.Column(db.Integer, default=1, nullable=False)  # 1: 开启, 0: 关闭
 
     def to_dict(self):
         columns = [c.key for c in class_mapper(self.__class__).columns]

@@ -5,6 +5,9 @@ from smutils import *
 from y_detect import *
 import base64
 
+# ============================病虫害识别===============================
+# 注意：前端病虫害识别界面已被删除，仅保留后端API逻辑
+
 
 @app.route('/api/upload/list', methods=['GET', 'POST'])
 def list_upload():

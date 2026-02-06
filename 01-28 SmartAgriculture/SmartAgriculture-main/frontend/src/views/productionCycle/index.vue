@@ -1,8 +1,8 @@
 <template>
   <div class="app-container">
     <el-card class="operate-container" shadow="never">
-      <span>农产品名称：{{name}}</span>
-      <span style="margin-left: 100px;">所在大棚：{{ruleForm.farmproduct_id}}</span>
+      <span>树种名称：{{name}}</span>
+      <span style="margin-left: 100px;">所在种植区：{{ruleForm.farmproduct_id}}</span>
       <el-button type="primary" class="btn-add" size="mini" @click="handleAdd">新增周期</el-button>
     </el-card>
     <div class="table-container">

@@ -49,21 +49,25 @@ export const constantRouterMap = [{
   },
   {
     path: "",
+    redirect: "/index",
+    hidden: true
+  },
+  {
+    path: "/index",
     component: Layout,
     name: "member",
-    redirect: "/index",
     meta: {
       title: "首页大屏",
-      icon: "product"
+      icon: "product-cate"
     },
     children: [
       {
-        path: "index",
+        path: "",
         name: "member",
         component: () => import("@/views/charts/index"),
         meta: {
           title: "首页大屏",
-          icon: "Neirongguanli"
+          icon: "product-cate"
         }
       }
     ]
@@ -74,7 +78,7 @@ export const constantRouterMap = [{
     name: "sensor",
     meta: {
       title: "传感器管理",
-      icon: "eye"
+      icon: "tree"
     },
     children: [{
         path: "",
@@ -82,11 +86,12 @@ export const constantRouterMap = [{
         component: () => import("@/views/sensor/index"),
         meta: {
           title: "传感器管理",
-          icon: "yuanqu"
+          icon: "tree"
         }
       }
     ]
   },
+
   {
     path: "/scan",
     component: Layout,
@@ -95,6 +100,7 @@ export const constantRouterMap = [{
       title: "病虫害识别",
       icon: "eye"
     },
+    hidden: true,
     children: [{
         path: "",
         name: "scan-index",
@@ -111,16 +117,16 @@ export const constantRouterMap = [{
     component: Layout,
     name: "greenhouse",
     meta: {
-      title: "大棚管理",
-      icon: "eye"
+      title: "种植区管理",
+      icon: "Shezhi-Neirongfenlei"
     },
     children: [{
         path: "",
         name: "greenhouse-index",
         component: () => import("@/views/greenhouse/index"),
         meta: {
-          title: "大棚管理",
-          icon: "yuanqu"
+          title: "种植区管理",
+          icon: "Shezhi-Neirongfenlei"
         }
       }
     ]
@@ -130,16 +136,16 @@ export const constantRouterMap = [{
     component: Layout,
     name: "plant",
     meta: {
-      title: "大棚管理",
-      icon: "eye"
+      title: "树种信息",
+      icon: "product"
     },
     children: [{
         path: "",
         name: "plant-index",
         component: () => import("@/views/plant/index"),
         meta: {
-          title: "农产品种植物管理",
-          icon: "yuanqu"
+          title: "树种管理",
+          icon: "product"
         }
       },
       {
@@ -148,19 +154,20 @@ export const constantRouterMap = [{
         component: () => import("@/views/productionCycle/index"),
         meta: {
           title: "生产周期管理",
-          icon: "yuanqu"
+          icon: "product"
         },
         hidden: true
       }
     ]
   },
+
   {
     path: "/settings",
     component: Layout,
     name: "settings",
     meta: {
       title: "设置",
-      icon: "el-icon-setting"
+      icon: "Shezhi"
     },
     children: [
       {
@@ -183,6 +190,23 @@ export const constantRouterMap = [{
         meta: {
           title: "用户管理",
           requireAdmin: true
+        }
+      },
+      {
+        path: "data-management",
+        name: "data-management",
+        component: () => import("@/views/settings/data-management"),
+        meta: {
+          title: "数据管理",
+          requireAdmin: true
+        }
+      },
+      {
+        path: "interface",
+        name: "interface-management",
+        component: () => import("@/views/settings/interface"),
+        meta: {
+          title: "界面管理"
         }
       }
     ]

@@ -2,6 +2,7 @@ import router from './router'
 import NProgress from 'nprogress' // Progress 进度条
 import 'nprogress/nprogress.css' // Progress 进度条样式
 import { getToken } from '@/utils/auth' // 从cookie中获取token
+import store from './store' // 导入store
 
 // 添加调试信息
 console.log('正在加载路由守卫')
@@ -30,9 +31,28 @@ router.beforeEach((to, from, next) => {
       next({ path: '/index' })
       NProgress.done()
     } else {
-      // 添加调试信息
-      console.log('已登录，访问其他页面，放行')
-      next()
+      // 检查是否需要管理员权限
+      if (to.meta.requireAdmin) {
+        // 添加调试信息
+        console.log('需要管理员权限，检查用户权限级别')
+        console.log('当前用户权限级别：', store.state.user.permission_level)
+        
+        // 检查用户权限级别
+        if (store.state.user.permission_level === 2) {
+          // 添加调试信息
+          console.log('用户是管理员，放行')
+          next()
+        } else {
+          // 添加调试信息
+          console.log('用户不是管理员，重定向到未授权页面')
+          next('/unauthorized')
+          NProgress.done()
+        }
+      } else {
+        // 添加调试信息
+        console.log('不需要管理员权限，放行')
+        next()
+      }
     }
   } else {
     // 添加调试信息

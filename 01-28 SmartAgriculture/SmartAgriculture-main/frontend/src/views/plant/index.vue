@@ -40,7 +40,7 @@
     <el-card class="operate-container" shadow="never">
       <i class="el-icon-tickets"></i>
       <span>数据列表</span>
-      <el-button type="primary" class="btn-add" size="mini" @click="handleAdd">新增种植物</el-button>
+      <el-button v-if="permission_level === 2" type="primary" class="btn-add" size="mini" @click="handleAdd">新增树种</el-button>
     </el-card>
     <div class="table-container">
       <el-table
@@ -51,24 +51,25 @@
         v-loading="listLoading"
         border
       >
-        <el-table-column label="农产品编号" width="400" align="left">
+        <el-table-column label="树种编号" width="400" align="left">
           <template slot-scope="scope">{{ scope.row.id }}</template>
         </el-table-column>
-        <el-table-column label="农产品名称" align="left">
+        <el-table-column label="树种名称" align="left">
           <template slot-scope="scope">{{ scope.row.name }}</template>
         </el-table-column>
         <el-table-column label="最近时间点" align="left">
           <template slot-scope="scope">{{ scope.row.latest_date }}</template>
         </el-table-column>
-        <el-table-column label="所在大棚" align="left">
+        <el-table-column label="所在种植区" align="left">
           <template slot-scope="scope">{{ scope.row.greenhouse_name }}</template>
         </el-table-column>
 
         <el-table-column label="操作" width="250" align="center">
           <template slot-scope="scope">
             <el-button type="primary" size="mini" @click="handleDetail(scope.row)">查看</el-button>
-            <el-button type="primary" size="mini" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button type="danger" size="mini" @click="handleDelete(scope.row.id)">删除</el-button>
+            <el-button v-if="permission_level === 2" type="primary" size="mini" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button v-if="permission_level === 2" type="danger" size="mini" @click="handleDelete(scope.row.id)">删除</el-button>
+            <span v-else>无权限操作</span>
           </template>
         </el-table-column>
       </el-table>
@@ -86,10 +87,10 @@
       :model="ruleForm"
       ref="ruleForm"
     >
-      <el-form-item label="农产品名称：" prop="title">
+      <el-form-item label="树种名称：" prop="title">
         <el-input v-model="ruleForm.name"></el-input>
       </el-form-item>
-      <el-form-item label="所属大棚：" prop="title">
+      <el-form-item label="所属种植区：" prop="title">
         <el-select placeholder="请选择" v-model="ruleForm.greenhouse_id">
           <el-option 
             v-for="item in greenhouses"
@@ -112,12 +113,18 @@
 <script>
 import { fetchPlantList, createPlant, deletePlant, updatePlant} from "@/api/plant";
 import { fetchGreenhouseList } from "@/api/greenhouse";
+import { mapState } from "vuex";
 
 const defaultListQuery = {
   keyword: ''
 };
 export default {
   name: "orderList",
+  computed: {
+    ...mapState({
+      permission_level: state => state.user.permission_level
+    })
+  },
   data() {
     return {
       listQuery: Object.assign({}, defaultListQuery),
@@ -142,10 +149,18 @@ export default {
   },
   methods: {
     handleAdd() {
+      if (this.permission_level !== 2) {
+        this.$message.error('用户权限不足，请联系管理员');
+        return;
+      }
       this.ruleForm = {}
       this.dialogAddVisible = true;
     },
     handleDelete(id) {
+      if (this.permission_level !== 2) {
+        this.$message.error('用户权限不足，请联系管理员');
+        return;
+      }
       this.$confirm(
         "确定删除吗？",
         "提示",
@@ -162,6 +177,10 @@ export default {
       });
     },  
     handleEdit(row) {
+      if (this.permission_level !== 2) {
+        this.$message.error('用户权限不足，请联系管理员');
+        return;
+      }
       this.ruleForm = {...row}
       this.dialogAddVisible = true
     },

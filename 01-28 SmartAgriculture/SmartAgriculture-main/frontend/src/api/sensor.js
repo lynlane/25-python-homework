@@ -39,3 +39,11 @@ export function fetchTypeList(params) {
     params: params
   })
 }
+
+export function toggleSensorStatus(data) {
+  return request({
+    url: '/sensor/toggle-status',
+    method: 'post',
+    data: data
+  })
+}

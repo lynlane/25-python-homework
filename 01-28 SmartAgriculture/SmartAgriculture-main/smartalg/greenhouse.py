@@ -51,7 +51,7 @@ def update_greenhouse():
     if greenhouse == None:
         result = notfound_result.copy()
         # data = list_gh()
-        result['msg'] = '没有找到对应的大棚'
+        result['msg'] = '没有找到对应的种植区'
         return jsonify(result)
 
     greenhouse.name = new_name

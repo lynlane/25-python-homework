@@ -40,7 +40,7 @@
     <el-card class="operate-container" shadow="never">
       <i class="el-icon-tickets"></i>
       <span>数据列表</span>
-      <el-button type="primary" class="btn-add" size="mini" @click="handleAdd">新增传感器</el-button>
+      <el-button v-if="permission_level === 2" type="primary" class="btn-add" size="mini" @click="handleAdd">新增传感器</el-button>
     </el-card>
     <div class="table-container">
       <el-table
@@ -63,14 +63,16 @@
         <el-table-column label="传感器类型" align="left">
           <template slot-scope="scope">{{ scope.row.sensor_type }}</template>
         </el-table-column>
-        <el-table-column label="所在大棚" align="left">
+        <el-table-column label="所在种植区" align="left">
           <template slot-scope="scope">{{ scope.row.greenhouse_name }}</template>
         </el-table-column>
 
-        <el-table-column label="操作" width="200" align="center">
+        <el-table-column label="操作" width="240" align="center">
           <template slot-scope="scope">
-            <el-button type="primary" size="mini" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button type="danger" size="mini" @click="handleDelete(scope.row.id)">删除</el-button>
+            <el-button v-if="permission_level === 2" type="primary" size="mini" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button v-if="permission_level === 2" type="danger" size="mini" @click="handleDelete(scope.row.id)">删除</el-button>
+            <el-button v-if="permission_level === 2" :type="scope.row.status === 1 ? 'warning' : 'success'" size="mini" @click="handleToggleStatus(scope.row)">{{ scope.row.status === 1 ? '停用' : '启用' }}</el-button>
+            <span v-else>无权限操作</span>
           </template>
         </el-table-column>
       </el-table>
@@ -129,14 +131,20 @@
   </div>
 </template>
 <script>
-import { fetchSensorList, createSensor, deleteSensor, updateSensor, fetchTypeList} from "@/api/sensor";
+import { fetchSensorList, createSensor, deleteSensor, updateSensor, fetchTypeList, toggleSensorStatus} from "@/api/sensor";
 import { fetchGreenhouseList } from "@/api/greenhouse";
+import { mapState } from "vuex";
 
 const defaultListQuery = {
   keyword: ''
 };
 export default {
   name: "orderList",
+  computed: {
+    ...mapState({
+      permission_level: state => state.user.permission_level
+    })
+  },
   data() {
     return {
       listQuery: Object.assign({}, defaultListQuery),
@@ -164,10 +172,18 @@ export default {
   },
   methods: {
     handleAdd() {
+      if (this.permission_level !== 2) {
+        this.$message.error('用户权限不足，请联系管理员');
+        return;
+      }
       this.ruleForm = {}
       this.dialogAddVisible = true;
     },
     handleDelete(id) {
+      if (this.permission_level !== 2) {
+        this.$message.error('用户权限不足，请联系管理员');
+        return;
+      }
       this.$confirm(
         "确定删除吗？",
         "提示",
@@ -184,6 +200,10 @@ export default {
       });
     },  
     handleEdit(row) {
+      if (this.permission_level !== 2) {
+        this.$message.error('用户权限不足，请联系管理员');
+        return;
+      }
       this.ruleForm = {...row}
       this.dialogAddVisible = true
     },
@@ -215,6 +235,28 @@ export default {
           this.getList();
         })
       }
+    },
+    handleToggleStatus(row) {
+      if (this.permission_level !== 2) {
+        this.$message.error('用户权限不足，请联系管理员');
+        return;
+      }
+      this.$confirm(
+        `确定${row.status === 1 ? '停用' : '启用'}该传感器吗？`,
+        "提示",
+        {
+          confirmButtonText: "确定",
+          cancelButtonText: "取消",
+          type: row.status === 1 ? "warning" : "success"
+        }
+      ).then(() => {
+        toggleSensorStatus({id: row.id}).then(res => {
+          this.getList();
+          this.$message.success(`传感器${row.status === 1 ? '停用' : '启用'}成功`);
+        }).catch(err => {
+          this.$message.error(`操作失败: ${err.message}`);
+        });
+      });
     }
   }
 };

@@ -3,7 +3,8 @@ from flask import request, jsonify
 from flask_models import *
 from smutils import *
 
-# ============================种植物生产周期管理=========================
+# ============================树种生产周期管理=========================
+# 注意：前端树种管理界面已被删除，仅保留后端API逻辑
 
 
 def update_latest_to_farmproduct(farmproduct: FarmProduct):

@@ -15,6 +15,14 @@
             <i class="el-icon-user"></i>
             <span slot="title">用户管理</span>
           </el-menu-item>
+          <el-menu-item index="data-management" v-if="isAdmin">
+            <i class="el-icon-date"></i>
+            <span slot="title">数据管理</span>
+          </el-menu-item>
+          <el-menu-item index="interface">
+            <i class="el-icon-s-operation"></i>
+            <span slot="title">界面管理</span>
+          </el-menu-item>
         </el-menu>
       </el-col>
       <el-col :span="18" class="settings-content">
@@ -44,6 +52,10 @@ export default {
       this.activeIndex = 'security'
     } else if (path.includes('user-management')) {
       this.activeIndex = 'user-management'
+    } else if (path.includes('data-management')) {
+      this.activeIndex = 'data-management'
+    } else if (path.includes('interface')) {
+      this.activeIndex = 'interface'
     }
   },
   methods: {
@@ -52,6 +64,10 @@ export default {
         this.$router.push('/settings/security')
       } else if (key === 'user-management') {
         this.$router.push('/settings/user-management')
+      } else if (key === 'data-management') {
+        this.$router.push('/settings/data-management')
+      } else if (key === 'interface') {
+        this.$router.push('/settings/interface')
       }
     }
   }

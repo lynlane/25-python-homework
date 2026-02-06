@@ -3,32 +3,31 @@
 
 
 
-### 作业1 基于Turtle的音画同步轮廓动画播放器（Turtle_Player） [09-29 Turtle ](https://gitee.com/Lynlane/25-python-homework/tree/master/09-29%20Turtle)
+### #1 基于Turtle的音画同步轮廓动画播放器（Turtle_Player） [09-29 Turtle ](https://gitee.com/Lynlane/25-python-homework/tree/master/09-29%20Turtle)
 
  **主要功能** ：播放轮廓动画，同步音声，在内容复杂时进行特殊优化
 
  **主要技术** ：线程优化，图像处理，坐标转换
 
  **描述** ：
-- 超级Turtle的奇妙发挥。
-- 与画面同步的音频！第一次做多线程，很有成就感。
-- 性能优化让极复杂画面也难以崩溃。
+- 超级Turtle的奇妙发挥。使用了简单的阈值限制每一帧的绘制复杂度。
+- 并且是与画面同步的音频！第一次做多线程，很有成就感。
 
 ![运行截图](09-29%20Turtle/res/%E5%9B%BE%E7%89%871.png)
 
 
-### 作业2 在奇怪地方雕了花的日历 [10-01 Calendar](https://gitee.com/Lynlane/25-python-homework/tree/master/10-01%20Calendar)
+### #2 在奇怪地方雕了花的日历 [10-01 Calendar](https://gitee.com/Lynlane/25-python-homework/tree/master/10-01%20Calendar)
 
  **主要功能** ：GUI界面，日历，节假日，天气获取，闰年计算，待办事项
 
  **主要技术** ：PYQT，API调用，神经网络训练
 
  **描述** ：
-- 雕花在于，用随机梯度下降获得理论上能满足要求的最低精度神经网络`x1 - x2 + 2*x3 >= 1`，完美拟合 `(x1 AND NOT x2) OR x3`逻辑用于闰年判断。理论分析见该作业的 [README.md](10-01%20Calendar/README.md#61-训练目标与网络结构) 。训练代码见 [train.py](10-01%20Calendar/train.py) 。
-- 上手了PYQT，虽然还是更熟悉C#的WPF
+- 尝试了下最近学的AI，用随机梯度下降获得理论上能满足要求的单层神经网络表达式`x1 - x2 + 2*x3 >= 1`，拟合 `(x1 AND NOT x2) OR x3`逻辑用于闰年判断。理论分析见该作业的 [README.md](10-01%20Calendar/README.md#61-训练目标与网络结构) 。训练代码见 [train.py](10-01%20Calendar/train.py) 。
+- 认为PYQT比C#的WPF更方便。
 
 
-### 作业3 天文日历 [10-29 AstroCalendar](https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar)
+### #3 天文星象图 [10-29 AstroCalendar](https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar)
 
 **主要功能**：在作业2的基础上集成了天文星象图。
 
@@ -36,28 +35,54 @@
 
 描述：
 
-- 论时间怎么能缺了天文星象呢？ 于是 2023 年写的星盘计算代码有了用武之地。那时刚开始尝试C++以外的语言。
+- 论时间怎么能缺了天文星象呢？ 把 2023 年写的星盘计算代码加了进去。
 - 本项目提供了**高度模块化的天文计算前后端代码**（`AstroChart.py`、`AstroCalculate.py`）。可轻易集成到其他项目中。
-- 节假日与农历日期混合的显示模式参考了Windows11的日历。
-- 可以通过 “布局” 修改各种界面组件是否显示，这里用了工厂模式。于是之前看的设计模式也用上了。
+- 可以通过 “布局” 修改各种界面组件是否显示，这里用了设计模式中的工厂模式。
 
 ![img.png](10-29%20AstroCalendar/res/主界面.png)
 
 
 
-### 作业4 简单的 Web 应用 [11-15 Flask_and_Cloud](https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar)
+### #4 云服务器上的 Web 应用 [11-15 Flask_and_Cloud](https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar)
 
-**主要功能**：在pythonanywhere上部署flask框架的账号登入登出与简单数据库
+**主要功能**：在pythonanywhere上部署flask框架的账号登入登出与简单数据库。
 
 **主要技术**：新技术速通，云服务器部署，flask，网页版本管理，数据库
 
 描述：
 
-- 思考了下，没有上自己的域名。
 - 2026年2月15日前可以在 https://lynlane.pythonanywhere.com/ 在线体验。
 
 ![登录成功.png](11-15%20Flask_and_Cloud/res/%E7%99%BB%E5%BD%95%E6%88%90%E5%8A%9F.png)
 
+
+### #5 RWKV 的 state 微调与推理[01-17 RWKV](https://gitee.com/Lynlane/25-python-homework/tree/master/01-17%20RWKV/neko-chat-rwkv-chat)
+
+**主要功能**：实现了RWKV模型的state微调，并搭建推理后端和交互前端。
+
+**主要技术**：RWKV，微调，推理
+
+描述：
+
+- 通过state微调改变RWKV语言风格，体验了类似于梯度下降用于提示词微调的清新感。
+- 搭建了推理后端，用于接收前端的请求并返回模型的推理结果。
+- 搭建了交互前端，用于与用户交互并展示模型的推理结果。
+
+![前端运行截图](<01-17 RWKV/neko-chat-rwkv-chat/assets/前端_运行截图.png>)
+
+
+### #6 多步 Function Call 与智慧果园系统 [01-24 RWKV_Chat](https://gitee.com/Lynlane/25-python-homework/tree/master/01-28%20SmartAgriculture)
+
+**主要功能**：智能助手，支持多步和批量 Function Call 来操作智慧果园系统。
+
+**主要技术**：智能体及其工具实现，智慧果园系统
+
+描述：
+
+- 实现了**智能体及其工具**，与用户权限系统、传感器数据系统、设备控制系统等进行稳定交互。支持**多步**和**批量**调用工具。流程图等详细介绍见[实验报告.md](<01-28 SmartAgriculture/SmartAgriculture-main/doc/实验报告.md>)。
+- 实现了智慧果园系统，包含用户界面、传感器数据显示、基于深度学习和传统统计学的未来数据预测、设备控制界面等。
+
+![alt text](<01-28 SmartAgriculture/SmartAgriculture-main/doc/260205python课设2.drawio.svg>)
 
 
 

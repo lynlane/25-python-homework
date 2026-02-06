@@ -6,3 +6,31 @@
 /11-16 3Tasks/
 /01-28 SmartAgriculture - 副本/
 *.zip
+
+check_db.py
+server.error.log
+server.log
+smart_assistant_flowchart.md
+model_design.html
+模型设计.md
+
+*.log
+*.err
+logs/
+
+test_*.py
+*_test.py
+
+
+.idea/
+
+
+
+test_images/
+export/
+build/
+dist/
+node_modules/
+
+/01-28 SmartAgriculture/.gitignore
+/01-28 SmartAgriculture/SmartAgriculture-main/frontend-test
