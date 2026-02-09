@@ -43,7 +43,7 @@
 
 
 # 仓库内容
-### #1 基于Turtle的音画同步轮廓动画播放器（Turtle_Player） [09-29 Turtle ](https://gitee.com/Lynlane/25-python-homework/tree/master/09-29%20Turtle)
+### #1 基于Turtle的音画同步轮廓动画播放器 [09-29 Turtle ](https://gitee.com/Lynlane/25-python-homework/tree/master/09-29%20Turtle)
 
  **主要功能** ：播放轮廓动画，同步音声，在内容复杂时进行特殊优化
 
