@@ -130,7 +130,7 @@
 
 ![系统时序图](<01-28 SmartAgriculture/SmartAgriculture-main/doc/260205python课设2.drawio.svg>)
 
-- 智能助手：
+- 智能助手核心逻辑（不包含工具执行）：
 
 ![智能助手流程](<01-28 SmartAgriculture/SmartAgriculture-main/doc/260205python课设3.drawio.svg>)
 
