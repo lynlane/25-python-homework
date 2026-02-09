@@ -14,7 +14,7 @@
 
 - 必须重视**目标**/重视需求分析。
 - 尽量用清晰的实现思路与表达能力来支撑目标，如果没有就**探索、迭代、总结**。有 AI coding 后，这一点的中心从组织个人技能转向组织AI技能。
-- 可以尝试借助AI，**同时拥有 Easy 与 Simple**。
+- 可以尝试借助AI，**同时拥有 Easy 与 Simple**（比如敏捷地搭建原型，并在需要时低成本地整理为结构健康的正式系统）
 - 先找参考，避免重复造轮子，因为就算是AI生成有参考也比没参考的成本低。
 
 具体到如何指示 AI 做 coding，主要的有效行动心得总结如下：
@@ -130,7 +130,7 @@
 
 ![系统时序图](<01-28 SmartAgriculture/SmartAgriculture-main/doc/260205python课设2.drawio.svg>)
 
-- 智能助手核心逻辑（不包含工具执行）：
+- 智能助手核心逻辑（不包含工具实现）：
 
 ![智能助手流程](<01-28 SmartAgriculture/SmartAgriculture-main/doc/260205python课设3.drawio.svg>)
 
