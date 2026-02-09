@@ -42,7 +42,10 @@
 这些或许会在我以后的项目中进行探索 ~~，虽然因为个人时间安排紧张且这类项目优先级不高，很可能会等待别人制作出成品……最近主要在忙科研~~。
 
 
-# 仓库内容
+# 内容
+
+此处仅放简要说明和配图，详细内容请点击链接进入文档页。
+
 ### #1 基于Turtle的音画同步轮廓动画播放器 [09-29 Turtle ](https://gitee.com/Lynlane/25-python-homework/tree/master/09-29%20Turtle)
 
  **主要功能** ：播放轮廓动画，同步音声，在内容复杂时进行特殊优化
@@ -51,10 +54,10 @@
 
  **描述** ：
 - 玩 Turtle 像在玩 Scratch，但自由度更高，配置也更繁琐。
-- 使用了简单的阈值限制每一帧的绘制复杂度。
 - 是与画面同步的音频！第一次做多线程，很有成就感。
+- 使用了简单的阈值限制每一帧的绘制复杂度。
 
-![运行截图](09-29%20Turtle/res/%E5%9B%BE%E7%89%871.png)
+![alt text](<09-29 Turtle/res/图示1.png>)
 
 
 ### #2 在奇怪地方雕了花的日历 [10-01 Calendar](https://gitee.com/Lynlane/25-python-homework/tree/master/10-01%20Calendar)
@@ -75,12 +78,11 @@
 
 描述：
 
-- 天文星象是最初的时间标志，于是 把 2023 年写的天文计算代码加入了日历。
+- 以“天文星象是最初的时间标志”为故事，把 2023 年写的天文计算代码加入了日历。
 - 本项目提供了**高度模块化的天文计算前后端代码**（`AstroChart.py`、`AstroCalculate.py`）。可轻易集成到其他项目中。
 - 可以通过 “布局” 修改各种界面组件是否显示，这里用了工厂模式。
 
-![img.png](10-29%20AstroCalendar/res/主界面.png)
-
+![alt text](<10-29 AstroCalendar/res/架构图.png>)
 
 
 ### #4 云服务器上的 Web 应用 [11-15 Flask_and_Cloud](https://gitee.com/Lynlane/25-python-homework/tree/master/10-29%20AstroCalendar)
@@ -106,17 +108,16 @@
 描述：
 
 - 通过state微调改变RWKV语言风格，体验了类似于梯度下降用于提示词微调的清新感。
-- 搭建了对该模型来说定制的推理后端，以弥补小模型的缺陷。
+- 搭建了对该模型来说定制的推理后端，弥补小模型的缺陷。
 - 简易的对话历史管理。
 
-![前端运行截图](<01-17 RWKV/neko-chat-rwkv-chat/assets/前端_运行截图.png>)
-
+![alt text](<01-17 RWKV/260210python课设.drawio.svg>)
 
 ### #6 多步批量 Function Call 智能体与智慧果园系统 [01-28 SmartAgriculture](https://gitee.com/Lynlane/25-python-homework/tree/master/01-28%20SmartAgriculture)
 
 **主要功能**：智能助手，智慧果园系统。
 
-**主要技术**：智能体及其工具实现，数据库系统
+**主要技术**：智能体及其工具实现
 
 描述：
 
